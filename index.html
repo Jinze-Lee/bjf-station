@@ -15,6 +15,7 @@
 	<link rel="stylesheet" href="css/fonts.css" />
 	<link rel="stylesheet" href="css/leaflet.css" />
 	<link rel="stylesheet" href="css/style.css?v=20261028-wrap117" />
+	<link rel="stylesheet" href="css/equipment-inventory.css?v=20261129-assets" />
 
 	<!-- 主题必须在首屏绘制**之前**定下来。
 	     放到 js/theme.js 里就晚了 —— 那时页面已经按默认的深色画了一帧，
@@ -221,6 +222,9 @@ if (/[?&]embed=1/.test(location.search)) { document.documentElement.classList.ad
 				<iframe id="deviceOverviewFrame" data-src="设备示意/overview.html?embed=1" title="森林观测设备与数据传输示意图" loading="lazy"></iframe>
 				<figcaption data-i18n="overview.caption">示意动画：数据流与屏幕曲线用于说明观测流程，并非实时监测值。手机可左右滑动查看全图。</figcaption>
 			</figure>
+			<div id="equipmentInventory" class="equipment-inventory" role="region" aria-label="监测设备台账">
+				<noscript>请启用 JavaScript 查看监测设备台账。Enable JavaScript to view the equipment inventory.</noscript>
+			</div>
 			<details class="network-detail" id="networkDetail">
 				<summary data-i18n="overview.detail">液流与径向生长采集链路 · 展开查看</summary>
 				<p data-i18n-html="net.p"></p>
@@ -627,6 +631,8 @@ if (/[?&]embed=1/.test(location.search)) { document.documentElement.classList.ad
 <!-- 悬浮视频按钮：一进页面就要能看见/能拖动，不像地图图表那样按需加载 -->
 <script src="js/video-widget.js"></script>
 <script src="js/device-overview.js?v=20261028-device114"></script>
+<script src="js/equipment-inventory-data.js?v=20261129-assets"></script>
+<script src="js/equipment-inventory.js?v=20261129-assets"></script>
 
 <!-- 放最后：它要等上面这些就位后，再按滚动位置去取地图与图表 -->
 <script src="js/lazy-load.js?v=20261113-password118"></script>

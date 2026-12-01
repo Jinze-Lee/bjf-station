@@ -1,0 +1,79 @@
+.equipment-inventory { margin: 32px 0; padding: 24px; border: 1px solid var(--rule-strong); border-radius: 14px; background: var(--surface); }
+.equipment-inventory h4 { margin: 0 0 8px; font-size: 22px; color: var(--heading); }
+.equipment-inventory p { margin: 8px 0 16px; }
+.inventory-intro, .inventory-source, .inventory-note { color: var(--text-soft); font-size: 13px; line-height: 1.8; }
+.inventory-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 20px 0; }
+.inventory-stat { padding: 16px; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface-2); }
+.inventory-stat strong { display: block; color: var(--strong); font-size: 30px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.inventory-stat span { font-size: 13px; color: var(--text-soft); }
+.inventory-stat:last-child strong { color: var(--accent-ink); }
+
+.inventory-groups-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin: 26px 0 10px; }
+.inventory-groups-head strong { color: var(--strong); font-size: 15px; }
+.inventory-groups-head span { color: var(--text-faint); font-size: 12px; }
+.inventory-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.inventory-group { position: relative; display: block; min-width: 0; padding: 16px; border: 1px solid var(--rule); border-top: 3px solid var(--rule-strong); border-radius: 9px; background: var(--surface-2); color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: border-color .18s ease, background .18s ease, box-shadow .18s ease; }
+.inventory-group:hover { border-color: var(--heading-line); background: var(--heading-weak); }
+.inventory-group.is-active { border-color: var(--heading); box-shadow: 0 0 0 2px var(--heading-glow); }
+.inventory-group.group-sapflow { border-top-color: var(--sapflow); }
+.inventory-group.group-dendrometer { border-top-color: var(--radial); }
+.inventory-group.group-micromet { border-top-color: var(--heading); }
+.inventory-group-label { display: flex; align-items: center; gap: 7px; color: var(--strong); font-size: 14px; font-weight: 600; }
+.inventory-group-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--heading); }
+.group-sapflow .inventory-group-dot { background: var(--sapflow); }
+.group-dendrometer .inventory-group-dot { background: var(--radial); }
+.group-micromet .inventory-group-dot { background: var(--heading); }
+.group-other .inventory-group-dot { background: var(--text-faint); }
+.inventory-group-value { display: block; margin: 13px 0 4px; color: var(--strong); font-variant-numeric: tabular-nums; }
+.inventory-group-value strong { font-size: 31px; line-height: 1; }
+.inventory-group-value small { color: var(--text-soft); font-size: 12px; }
+.inventory-group-meta, .inventory-group-breakdown { display: block; color: var(--text-soft); font-size: 12px; line-height: 1.6; }
+.inventory-group-breakdown { margin-top: 3px; color: var(--text-faint); }
+
+.inventory-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin-top: 22px; }
+.inventory-filters label { flex: 1 1 170px; font-size: 13px; color: var(--text-soft); }
+.inventory-filters label span { display: block; margin-bottom: 6px; }
+.inventory-filters select, .inventory-filters button { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--rule-strong); border-radius: 6px; background: var(--surface-2); color: var(--text); font: inherit; }
+.inventory-filters button { width: auto; cursor: pointer; }
+.inventory-filters button:hover { border-color: var(--heading); }
+.equipment-inventory :focus-visible { outline: 2px solid var(--heading); outline-offset: 3px; }
+.inventory-table-wrap { overflow-x: auto; margin-top: 12px; }
+.inventory-table { min-width: 960px; width: 100%; }
+.inventory-table th, .inventory-table td { padding: 13px 10px; vertical-align: top; }
+.inventory-table th:first-child, .inventory-table td:first-child { padding-left: 0; }
+.inventory-table tbody th { min-width: 230px; font-weight: 400; color: var(--text); }
+.inventory-table td:nth-child(3) { white-space: nowrap; }
+.inventory-table td:nth-child(4) { min-width: 105px; }
+.inventory-table td:nth-child(5) { min-width: 110px; }
+.inventory-table td:last-child { min-width: 105px; }
+.inventory-table caption { text-align: left; color: var(--text-soft); padding: 4px 0 12px; font-size: 13px; }
+.inventory-table tfoot th, .inventory-table tfoot td { border-top: 2px solid var(--rule-strong); font-weight: 600; }
+.inventory-group-tag { display: inline-block; padding: 3px 8px; border: 1px solid var(--rule-strong); border-radius: 999px; color: var(--text-soft); font-size: 12px; white-space: nowrap; }
+.inventory-group-tag.group-sapflow { border-color: color-mix(in srgb, var(--sapflow) 45%, transparent); color: var(--sapflow); }
+.inventory-group-tag.group-dendrometer { border-color: color-mix(in srgb, var(--radial) 45%, transparent); color: var(--radial); }
+.inventory-group-tag.group-micromet { border-color: var(--heading-line); color: var(--heading); }
+.inventory-network { display: inline-block; padding: 3px 8px; border: 1px solid var(--rule-strong); border-radius: 5px; color: var(--text-faint); font-size: 12px; white-space: nowrap; }
+.inventory-network.on { border-color: var(--heading-line); background: var(--heading-weak); color: var(--heading); }
+.equipment-inventory .inventory-note { padding: 12px 14px; margin: 16px 0 0; border-left: 3px solid var(--accent-line); background: var(--accent-weak); }
+.equipment-inventory .inventory-source { margin: 14px 0 0; overflow-wrap: anywhere; }
+.inventory-result { font-size: 13px; color: var(--text-soft); margin: 14px 0 0 !important; }
+
+.inventory-layout { margin-top: 20px; border-top: 1px solid var(--rule); }
+.inventory-layout summary { padding: 15px 0 4px; color: var(--heading); font-size: 14px; cursor: pointer; }
+.inventory-layout summary:hover { color: var(--heading-hover); }
+.inventory-layout figure { margin: 12px 0 0; }
+.inventory-layout figure > a { display: block; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; background: var(--surface-2); }
+.inventory-layout img { display: block; width: 100%; height: auto; }
+.inventory-layout figcaption { margin-top: 8px; color: var(--text-soft); font-size: 12px; line-height: 1.7; }
+.inventory-open-original { margin-left: 4px; white-space: nowrap; }
+
+@media (max-width: 760px) {
+    .inventory-groups { grid-template-columns: 1fr; }
+    .inventory-group { padding: 14px; }
+}
+@media (max-width: 600px) {
+    .equipment-inventory { padding: 16px; }
+    .inventory-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .inventory-stat { padding: 12px; }
+    .inventory-filters label { flex-basis: 100%; }
+}

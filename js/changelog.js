@@ -25,6 +25,25 @@
     /* 倒序：最新的在最前面 */
     var LOG = [
         {
+            v: '2.4', date: '2026-11-29', kind: 'feat',
+            zh: {
+                title: '设备资产台账与微气象布设',
+                items: [
+                    '设备区改为按 2026 年更新资产表逐项展示 35 条资产记录，列出液流、径向生长、微气象及组内其他设备的品牌、型号、年份、传感器数量与联网标记。',
+                    '新增液流、径向生长、微气象三组重点系统卡片，可点击筛选明细；径向生长含 100 路新系统与 13 套历史仪器，微气象含 327 路冠层监测与 1 套常规气象系统。',
+                    '新增组内微气象观测点布设参考图，可展开查看或打开原图；原图中的故障标注未并入资产表。'
+                ]
+            },
+            en: {
+                title: 'Equipment asset inventory and micro-met layout',
+                items: [
+                    'The equipment section now lists all 35 asset records from the 2026 update, with make, model, year, sensor count and network flag for sap-flow, dendrometer, micro-meteorology and other group equipment.',
+                    'New summary cards for the three core systems filter the asset table. Dendrometer records include the 100-channel system plus 13 legacy instruments; micro-meteorology includes 327 canopy channels plus one weather system.',
+                    'Added a group reference map of micro-meteorology stations, available inline or at full size. Fault labels in the original figure are not merged into the asset table.'
+                ]
+            }
+        },
+        {
             v: '2.3.1', date: '2026-10-28', kind: 'data',
             zh: {
                 title: '更新观测数据与径向订正',

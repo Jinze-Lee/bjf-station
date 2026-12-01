@@ -151,7 +151,7 @@ zh: {
     'location.p':           '下图显示全部二十棵监测树木与三台数采。标记按样点着色——<span class="key dt1">DT1</span> <span class="key dt2">DT2</span> <span class="key dt3">DT3</span>。点击任意树木可查看其详细信息，并可通过弹窗内的按钮把该树的观测数据载入下方图表。右上角图层控件可切换底图，或隐藏某个样点。在地图上先点击一下，即可用鼠标滚轮缩放。',
     'location.view3d':      '查看三维林相（无人机 LiDAR 彩色点云）↓',
     'nav.canopy':           '三维',
-    'overview.intro':       '从林间传感器到数据采集箱、网关和工作站，了解森林观测设备的布局与数据传输路径。下方示意图以实拍设备和点云树形展示各环节。',
+    'overview.intro':       '从林间传感器到数据采集箱、网关和工作站，了解森林观测设备的布局与数据传输路径。下方依次是设备总览、资产台账与微气象布设参考图。',
     'overview.title':       '森林观测设备总览',
     'overview.pause':       '暂停动画',
     'overview.play':        '播放动画',
@@ -215,7 +215,7 @@ zh: {
     'contact.f.person':     '网站维护',
     'contact.f.location':   '地址',
     'contact.v.location':   '北京市门头沟区东灵山',
-    'site.version':         '网站版本 v2.3.1',
+    'site.version':         '网站版本 v2.4',
     'site.updatedLabel':    '数据更新至',
 
     /* 更新日志弹层。条目正文写在 js/changelog.js 里（中英各一份），
@@ -450,7 +450,7 @@ en: {
     'location.p':           'The map below shows all twenty monitored trees and the three data loggers. Markers are coloured by plot — <span class="key dt1">DT1</span> <span class="key dt2">DT2</span> <span class="key dt3">DT3</span>. Click any tree to see its details, and use the button in the popup to load that tree’s measurements into the chart below. Use the layer control in the upper right to switch base maps or to hide a plot. Click the map before scrolling to enable zooming with the mouse wheel.',
     'location.view3d':      'View the 3D canopy (UAV LiDAR colour point cloud) ↓',
     'nav.canopy':           '3D',
-    'overview.intro':       'Explore how forest sensors connect to data loggers, gateways and the workstation. The illustration combines equipment photographs with point-cloud trees to show the observation workflow.',
+    'overview.intro':       'Explore how forest sensors connect to data loggers, gateways and the workstation. Below are the equipment overview, asset inventory and micro-meteorology layout reference.',
     'overview.title':       'Forest observation equipment',
     'overview.pause':       'Pause animation',
     'overview.play':        'Play animation',
@@ -512,7 +512,7 @@ en: {
     'contact.f.person':     'Site maintainer',
     'contact.f.location':   'Location',
     'contact.v.location':   'Dongling Mountain, Mentougou District, Beijing, China',
-    'site.version':         'Site version v2.3.1',
+    'site.version':         'Site version v2.4',
     'site.updatedLabel':    'data updated to',
 
     'unlock.title':         'Showing the last {days} days.',
