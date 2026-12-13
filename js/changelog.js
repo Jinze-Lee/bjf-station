@@ -25,6 +25,27 @@
     /* 倒序：最新的在最前面 */
     var LOG = [
         {
+            v: '2.5', date: '2026-12-13', kind: 'feat',
+            zh: {
+                title: '数智化观测体系、无人机巡检动画总览与界面优化',
+                items: [
+                    '设备总览升级为「无人机巡检三幕剧情动画版」：移除土壤观测，新增树干挂载红外相机、声纹识别与褐马鸡、豹猫等林间野生动物实拍抠图及竖排科研学名签，加入声波与红外触发感应动效，底部仪器标签规整为大字号纯黑微软雅黑两行排版。',
+                    '总览右下角「异地实时数据接收」升级为单曲线多模态 24 小时实测波形丝滑演进视窗，循环展示树干液流 Fd、降雨量 P、林内气温 Ta、径向微变化 ΔD 与林冠光照 I 的高对比度动态曲线与实时数值。',
+                    '新增北京森林站数智化观测体系模块：展示 6 大样地与 9 类观测设施、164 台套自动观测系统分类分布、无线与有线融合传输拓扑图、四级数智监测架构、3 套 AI Ready 与 6+ 常规数据产品、2026–2027 建设里程碑及核心团队。',
+                    '界面与交互全面打磨：修复环境图纵轴标题重叠与深色模式图层面板/树木选择器对比度，完善中英文切换同步（地图台站按钮、图例与总览示意图实时联动）及移动端响应式适配。'
+                ]
+            },
+            en: {
+                title: 'Smart station architecture, animated UAV-patrol overview, and UI polish',
+                items: [
+                    'Upgraded the equipment overview to the 3-act animated UAV-patrol edition: removed soil units, added tree-mounted IR camera and acoustic monitor alongside real-photo cutouts and vertical scientific name tags for Brown Eared Pheasant, Leopard Cat, and other forest wildlife, with acoustic/IR sensing effects and clean two-row black labels.',
+                    'Redesigned the bottom-right telemetry monitor into a single-curve morphing display cycling smoothly across 24-hour measured waveforms (sap flow Fd, rainfall P, air temperature Ta, stem radius ΔD, and canopy light I) with live readout.',
+                    'Added the BFERS digital station overview: 6 core plots & 9 facilities, 164 automated observation systems breakdown, hybrid wireless/wired transmission topology, four-tier smart monitoring architecture, 3 AI Ready & 6+ standard data products, 2026–2027 milestones, and core team.',
+                    'Visual and UX polish: fixed environment-chart Y-axis label overlap, dark-theme contrast for Leaflet layer controls and tree dropdowns, full EN/ZH synchronization across map controls and overview iframe, and mobile responsiveness.'
+                ]
+            }
+        },
+        {
             v: '2.4', date: '2026-11-29', kind: 'feat',
             zh: {
                 title: '设备资产台账与微气象布设',

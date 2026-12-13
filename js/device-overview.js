@@ -23,7 +23,7 @@
     function load() {
         if (!frame.getAttribute('src')) {
             var lang = window.Lang ? Lang.current : 'en';
-            frame.src = frame.dataset.src + '&lang=' + encodeURIComponent(lang) + '&v=20261211-wildlife18';
+            frame.src = frame.dataset.src + '&lang=' + encodeURIComponent(lang) + '&v=20261213-v25';
         }
     }
     if ('IntersectionObserver' in window) {

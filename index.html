@@ -218,10 +218,10 @@ if (/[?&]embed=1/.test(location.search)) { document.documentElement.classList.ad
 					<span class="device-overview-kicker" data-i18n="overview.title">森林观测设备总览</span>
 					<div class="device-overview-actions">
 						<button type="button" id="deviceOverviewToggle" aria-pressed="false" data-i18n="overview.pause">暂停动画</button>
-						<a href="设备示意/overview-v2.html" target="_blank" rel="noopener" data-i18n="overview.open">打开大图 ↗</a>
+						<a href="设备示意/动画版_无人机巡检/index.html" target="_blank" rel="noopener" data-i18n="overview.open">打开大图 ↗</a>
 					</div>
 				</div>
-				<iframe id="deviceOverviewFrame" data-src="设备示意/overview-v2.html?embed=1" title="森林观测设备与数据传输示意图" loading="lazy"></iframe>
+				<iframe id="deviceOverviewFrame" data-src="设备示意/动画版_无人机巡检/index.html?embed=1" title="森林观测设备与数据传输示意图" loading="lazy"></iframe>
 				<figcaption data-i18n="overview.caption">示意动画：数据流与屏幕曲线用于说明观测流程，并非实时监测值。手机可左右滑动查看全图。</figcaption>
 			</figure>
 			<div id="equipmentInventory" class="equipment-inventory" role="region" aria-label="监测设备台账">
@@ -597,7 +597,7 @@ if (/[?&]embed=1/.test(location.search)) { document.documentElement.classList.ad
      ========================================================================= -->
 
 <!-- i18n 必须最先：其余模块初始化时要读当前语言 -->
-<script src="js/i18n.js?v=20261028-wrap117"></script>
+<script src="js/i18n.js?v=20261213-v25"></script>
 
 <!-- theme 要在 chart.js / map.js 之前：它们初始化时会调 Theme.onChange 注册重绘回调。
      注意首屏主题不是这里定的，是 <head> 里那段内联脚本 —— 见该文件顶部说明。 -->
@@ -629,13 +629,13 @@ if (/[?&]embed=1/.test(location.search)) { document.documentElement.classList.ad
 <script src="js/network.js"></script>
 <script src="js/data-source.js"></script>
 <script src="js/footer-composition.js"></script>
-<script src="js/changelog.js?v=20261028-wrap117"></script>
+<script src="js/changelog.js?v=20261213-v25"></script>
 <script src="js/nav.js?v=20261209-polish"></script>
 <script src="js/tree-jump.js"></script>	<!-- 三维页点液流点跳过来看该树数据 -->
 
 <!-- 悬浮视频按钮：一进页面就要能看见/能拖动，不像地图图表那样按需加载 -->
 <script src="js/video-widget.js"></script>
-<script src="js/device-overview.js?v=20261211-wildlife18"></script>
+<script src="js/device-overview.js?v=20261213-v25"></script>
 <script src="js/equipment-inventory-data.js?v=20261129-assets"></script>
 <script src="js/equipment-inventory.js?v=20261129-assets"></script>
 <script src="js/station-digital.js?v=20261209-digital"></script>
