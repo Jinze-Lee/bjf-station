@@ -38,6 +38,8 @@ docs/中文文案_待批注.md
 __pycache__/
 *.pyc
 .pytest_cache/
+output/
+preview/
 
 # --- 系统与编辑器垃圾 -----------------------------------------------------
 Thumbs.db

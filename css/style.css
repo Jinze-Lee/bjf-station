@@ -295,7 +295,9 @@ body {
     z-index: 1000;
     background: var(--header-bg);
     border-bottom: 1px solid var(--header-border);
-    box-shadow: var(--shadow-sm);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, .24);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
 }
 
 .header-inner {
@@ -615,13 +617,26 @@ strong   { color: var(--strong); font-weight: 700; }
 .social-corner {
     position: absolute;
     right: 0;
-    top: 4px;
-    font-size: 14px;
-    font-weight: 700;
+    top: 2px;
+    font-size: 12.5px;
+    font-weight: 600;
 }
 
-.social-corner a { color: var(--sapflow); }
-.social-corner a:hover { color: var(--accent); }
+.social-corner a {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--heading-weak);
+    border: 1px solid var(--heading-line);
+    color: var(--heading);
+    transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+.social-corner a:hover {
+    background: var(--heading);
+    color: var(--on-accent);
+    border-color: var(--heading);
+}
 
 /* --- 台站照片：左浮动，文字环绕 --- */
 .station-photo {
@@ -983,11 +998,11 @@ section::after { content: ''; display: block; clear: both; }
    窄屏（<760px）退回单列 —— 两列会把标签和值挤到各自折行。 */
 .site-facts {
     margin: 6px 0 30px;
-    padding: 16px 24px;
+    padding: 18px 24px;
     background: var(--surface);
     border: 1px solid var(--rule);
     border-left: 3px solid var(--heading);
-    border-radius: 2px;
+    border-radius: 8px;
     box-shadow: var(--shadow-sm);
 
     display: grid;
@@ -1046,12 +1061,18 @@ section::after { content: ''; display: block; clear: both; }
 }
 
 .plot-card {
-    padding: 16px 18px;
+    padding: 18px 20px;
     background: var(--surface);
     border: 1px solid var(--rule);
     border-left: 3px solid var(--heading);
-    border-radius: 2px;
+    border-radius: 8px;
     box-shadow: var(--shadow-sm);
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.plot-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--rule-strong);
+    box-shadow: var(--shadow-md);
 }
 
 .plot-card h4 {
@@ -1900,9 +1921,11 @@ body[data-lang="zh"] .net-detail { font-size: 13.5px; font-weight: 400; }
 .leaflet-bar a:hover { background: var(--surface-2); color: var(--heading); }
 
 .leaflet-control-layers {
-    background: var(--surface);
-    color: var(--text);
-    border: 1px solid var(--rule-strong);
+    background: var(--surface) !important;
+    color: var(--text) !important;
+    border: 1px solid var(--rule-strong) !important;
+    border-radius: 6px;
+    box-shadow: var(--shadow-md);
 }
 
 /* 格网编号（VIT/T）—— 半透明小字，压在卫星图上不抢眼
@@ -2013,13 +2036,13 @@ body[data-lang="zh"] .net-detail { font-size: 13.5px; font-weight: 400; }
 .view3d-link a:hover { background: var(--heading); color: var(--bg); }
 
 /* 三维林相区块（内嵌 iframe） */
-.device-overview { box-sizing: border-box; width: min(1680px, calc(100vw - 48px)); margin: 28px 0 24px; margin-left: calc((100% - min(1680px, calc(100vw - 48px))) / 2); overflow: hidden; border: 1px solid var(--rule-strong); border-radius: 14px; background: var(--surface); }
+.device-overview { box-sizing: border-box; width: min(1680px, calc(100vw - 48px)); margin: 28px 0 24px; margin-left: calc((100% - min(1680px, calc(100vw - 48px))) / 2); overflow: hidden; border: 1px solid var(--rule-strong); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow-sm); }
 .device-overview-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 12px 20px; }
 .device-overview-kicker { color: var(--heading); font-size: 14px; font-weight: 600; }
 .device-overview-actions { display: flex; align-items: center; gap: 20px; }
 .device-overview-actions button, .device-overview-actions a { display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; color: var(--text-soft); font: inherit; font-size: 13px; }
 .device-overview-actions button { padding: 6px 12px; background: var(--surface-2); border: 1px solid var(--rule-strong); border-radius: 6px; cursor: pointer; }
-.device-overview iframe { display: block; width: 100%; height: 620px; border: 0; background: #f4f8f3; }
+.device-overview iframe { display: block; width: 100%; height: 620px; border: 0; background: var(--surface); }
 .device-overview figcaption { padding: 14px 20px; color: var(--text-soft); font-size: 13px; line-height: 1.7; }
 .network-detail { margin: 20px 0 32px; padding: 0 18px; border: 1px solid var(--rule); border-radius: 10px; }
 .network-detail > summary { padding: 16px 0; color: var(--heading); font-size: 14px; cursor: pointer; }
@@ -2611,8 +2634,8 @@ footer {
 
     /* 微信那行原先只有 16px 高，撑开成可点的一条 */
     .social-corner a {
-        display: inline-block;
-        padding: 10px 0;
+        display: inline-flex;
+        padding: 8px 14px;
     }
 
     /* 台标那一整块是链接，原先只有 34px 高 */
@@ -2704,6 +2727,11 @@ footer {
         -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 20px), transparent);
                 mask-image: linear-gradient(90deg, #000 calc(100% - 20px), transparent);
     }
+
+    /* 移动端避让右下角悬浮视频按钮，避免挡住页脚版权或左下角图例 */
+    footer .footer-bottom { padding-bottom: 76px; }
+    .p-legend { padding: 4px 7px; font-size: 11.5px; }
+    .vw-bubble { max-width: 170px; font-size: 11.5px; padding: 6px 10px; }
 }
 
 /* 更窄的一档：320px 这类小屏 */
@@ -2921,29 +2949,33 @@ body.vm-lock { overflow: hidden; }
 .tree-dd { position: relative; display: inline-block; min-width: 320px; max-width: 100%; }
 .tree-dd-btn {
     width: 100%; text-align: left; font: inherit; font-size: 15px; padding: 8px 34px 8px 12px;
-    border: 1px solid var(--rule, #cfc7b8); border-radius: 4px; background: var(--surface, #fff);
-    color: inherit; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    border: 1px solid var(--rule-strong, #cfc7b8); border-radius: 6px; background: var(--surface, #fff);
+    color: var(--strong); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    transition: border-color .15s ease, box-shadow .15s ease;
 }
+.tree-dd-btn:hover { border-color: var(--heading); }
+.tree-dd-btn:focus-visible { outline: 2px solid var(--heading); outline-offset: 2px; }
 .tree-dd-btn::after {
     content: '\25BE'; position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
-    font-size: 11px; opacity: .6; pointer-events: none;
+    font-size: 11px; color: var(--text-soft); pointer-events: none;
 }
 .tree-dd-list {
     display: none; position: absolute; left: 0; top: calc(100% + 4px); z-index: 60;
     min-width: 100%; width: max-content; max-width: min(760px, 90vw); max-height: 420px; overflow-y: auto;
-    background: var(--surface, #fff); border: 1px solid var(--rule, #cfc7b8); border-radius: 4px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, .18); padding: 4px 0;
+    background: var(--surface, #fff); color: var(--text); border: 1px solid var(--rule-strong, #cfc7b8); border-radius: 6px;
+    box-shadow: var(--shadow-md); padding: 4px 0;
 }
 .tree-dd-list.open { display: block; }
 .tree-dd-group {
-    padding: 6px 12px 4px; font-size: 13px; font-weight: 700; color: #6b6257;
-    background: rgba(0, 0, 0, .035); position: sticky; top: 0;
+    padding: 6px 12px 4px; font-size: 12.5px; font-weight: 700; color: var(--text-soft);
+    background: var(--surface-2); position: sticky; top: 0;
 }
 .tree-dd-item {
-    padding: 7px 14px; font-size: 14.5px; cursor: pointer; white-space: nowrap;
+    padding: 7px 14px; font-size: 14.5px; color: var(--text); cursor: pointer; white-space: nowrap;
 }
-.tree-dd-item:hover { background: rgba(108, 161, 74, .14); }
-.tree-dd-item.on { background: rgba(0, 0, 0, .10); }
+.tree-dd-item:hover,
+.tree-dd-item:focus-visible { background: var(--heading-weak); outline: none; }
+.tree-dd-item.on { background: var(--heading-weak); color: var(--strong); font-weight: 600; }
 .tree-dd-item i { font-style: italic; font-family: Georgia, "Palatino Linotype", "Times New Roman", serif; }
 
 /* ── 内嵌模式（三维页弹出的树木数据窗口用 ?embed=1）：只留图表区 ── */

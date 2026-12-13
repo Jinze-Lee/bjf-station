@@ -10,13 +10,21 @@
     var targetOrigin = location.protocol === 'file:' ? '*' : location.origin;
     function send() {
         if (frame.contentWindow && frame.getAttribute('src')) {
-            frame.contentWindow.postMessage({type: 'bfers:overview-state', paused: paused, visible: visible && !document.hidden}, targetOrigin);
+            frame.contentWindow.postMessage({
+                type: 'bfers:overview-state',
+                paused: paused,
+                visible: visible && !document.hidden,
+                lang: window.Lang ? Lang.current : 'en'
+            }, targetOrigin);
         }
         button.setAttribute('aria-pressed', String(paused));
         button.textContent = window.Lang ? Lang.t(paused ? 'overview.play' : 'overview.pause') : (paused ? '播放动画' : '暂停动画');
     }
     function load() {
-        if (!frame.getAttribute('src')) { frame.src = frame.dataset.src + '&v=20261028-device114'; }
+        if (!frame.getAttribute('src')) {
+            var lang = window.Lang ? Lang.current : 'en';
+            frame.src = frame.dataset.src + '&lang=' + encodeURIComponent(lang) + '&v=20261211-wildlife18';
+        }
     }
     if ('IntersectionObserver' in window) {
         var preload = new IntersectionObserver(function (entries) {

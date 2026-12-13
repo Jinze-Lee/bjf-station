@@ -431,7 +431,7 @@
       <!-- 塔顶网关放大子图 -->
       <div class="plate" style="left: 91.8%; top: 16.6%; z-index: 9;">
         <div class="tri wifi"></div>
-        <div class="nm">GT200 网关主站</div>
+        <div class="nm" id="gt200PlateName">GT200 网关主站</div>
       </div>
       <!-- 层 4：近景仪器 -->
       <div id="fgPhotoLayer"></div>
@@ -463,7 +463,7 @@
         </div>
         <div class="lap-caption">
           <div class="tri"></div>
-          <div class="nm">异地实时数据接收</div>
+          <div class="nm" id="lapCaptionName">异地实时数据接收</div>
         </div>
       </div>
     </section>
@@ -530,55 +530,55 @@
      ======================================================================== */
   var ITEMS = [
     {
-      id: 'climate', name: '大气气候与环境集成', sub: '无线 WiFi', mode: 'wireless',
+      id: 'climate', name: '大气气候与环境集成', nameEn: 'Climate & Meteorology', sub: '无线 WiFi', mode: 'wireless',
       layer: 'mid', src: 'img/dev1.webp', ar: 0.633,
       cx: 138, yTop: 405, h: 198, baseY: 662,
       wifi: [152, 388]
     },
     {
-      id: 'phenology', name: '植物生长节律', sub: '物候相机 · 无线 WiFi', mode: 'wireless',
+      id: 'phenology', name: '植物生长节律', nameEn: 'Phenology Camera', sub: '物候相机 · 无线 WiFi', mode: 'wireless',
       layer: 'fg', src: 'img/dev2.webp', ar: 0.947,
       cx: 312, yTop: 468, h: 122, baseY: 722,
       wifi: [334, 448]
     },
     {
-      id: 'flux', name: '生态系统能量平衡观测', sub: '涡度相关 · 无线 WiFi', mode: 'wireless',
+      id: 'flux', name: '生态系统能量平衡观测', nameEn: 'Eddy Covariance Flux', sub: '涡度相关 · 无线 WiFi', mode: 'wireless',
       layer: 'fg', src: 'img/dev3.webp', ar: 0.440,
       cx: 488, yTop: 404, h: 268, baseY: 748,
       wifi: [488, 382]
     },
     {
-      id: 'deposition', name: '干湿沉降采样系统', sub: '有线数据线', mode: 'wired',
+      id: 'deposition', name: '干湿沉降采样系统', nameEn: 'Wet/Dry Deposition', sub: '有线数据线', mode: 'wired',
       layer: 'mid', src: 'img/dev4.webp', ar: 0.904,
       cx: 666, yTop: 478, h: 150, baseY: 650,
       wireX: 666, wireY0: 650
     },
     {
-      id: 'sapflow', name: '液流与径向生长', sub: '树干传感器 · 有线', mode: 'wired',
+      id: 'sapflow', name: '液流与径向生长', nameEn: 'Sap Flow & Dendrometer', sub: '树干传感器 · 有线', mode: 'wired',
       layer: 'fg', src: 'img/sapflow-band.webp', ar: 0.250,
       cx: 852, yTop: 480, h: 186, baseY: 736,
       patch: true, wireX: 852, wireY0: 736
     },
     {
-      id: 'soil', name: '土壤温湿盐自动观测', sub: '有线数据线', mode: 'wired',
+      id: 'soil', name: '土壤温湿盐自动观测', nameEn: 'Soil Moisture & Temp', sub: '有线数据线', mode: 'wired',
       layer: 'mid', src: 'img/dev5.webp', ar: 0.244,
       cx: 1015, yTop: 444, h: 180, baseY: 666,
       wireX: 1020, wireY0: 666
     },
     {
-      id: 'ghg', name: '土壤温室气体自动观测', sub: '有线数据线', mode: 'wired',
+      id: 'ghg', name: '土壤温室气体自动观测', nameEn: 'Soil GHG Flux', sub: '有线数据线', mode: 'wired',
       layer: 'fg', src: 'img/dev6.webp', ar: 0.906,
       cx: 1162, yTop: 576, h: 164, baseY: 746,
       wireX: 1162, wireY0: 746
     },
     {
-      id: 'lai', name: '分布式叶面积指数仪', sub: '有线数据线', mode: 'wired',
+      id: 'lai', name: '分布式叶面积指数仪', nameEn: 'Distributed LAI', sub: '有线数据线', mode: 'wired',
       layer: 'mid', src: 'img/dev9.webp', ar: 0.574,
       cx: 1322, yTop: 458, h: 162, baseY: 654,
       wireX: 1322, wireY0: 654
     },
     {
-      id: 'cabinet', name: '数据采集箱', sub: '组网 · 数采 · 太阳能 · 4G', mode: 'hub',
+      id: 'cabinet', name: '数据采集箱', nameEn: 'Data Logger Cabinet', sub: '组网 · 数采 · 太阳能 · 4G', mode: 'hub',
       layer: 'fg', src: 'img/cabinet.webp', ar: 1.307,
       cx: 1542, yTop: 468, h: 144, baseY: 736
     }
@@ -602,6 +602,7 @@
 
     var pl = document.createElement('div');
     pl.className = 'plate';
+    pl.dataset.itemId = d.id;
     pl.style.left = (d.cx / W * 100).toFixed(3) + '%';
     /* 名称牌紧跟各自仪器的落地深度 baseY，形成自然的远近高低错落！ */
     pl.style.top = ((d.baseY + 10) / H * 100).toFixed(2) + '%';
@@ -713,15 +714,15 @@
   /* 每个树种的专属色（叶冠染色 + 名称牌底色） */
   var TINTS = ['#d94a4a', '#e8823a', '#d8b32a', '#46a34a', '#2fa8a8', '#3f6fc9', '#8f5ac0'];
 
-  /* 7 个树种的中文名与拉丁名 */
+  /* 7 个树种的中文名、英文名与拉丁名 */
   var SPECIES = [
-    { cn: '辽东栎', la: 'Quercus wutaishanica' },
-    { cn: '山杨',   la: 'Populus davidiana' },
-    { cn: '五角枫', la: 'Acer pictum' },
-    { cn: '落叶松', la: 'Larix gmelinii' },
-    { cn: '油松',   la: 'Pinus tabuliformis' },
-    { cn: '胡桃楸', la: 'Juglans mandshurica' },
-    { cn: '黄檗',   la: 'Phellodendron amurense' }
+    { cn: '辽东栎', en: 'Wutai Oak',       la: 'Quercus wutaishanica' },
+    { cn: '山杨',   en: 'David Aspen',     la: 'Populus davidiana' },
+    { cn: '五角枫', en: 'Painted Maple',   la: 'Acer pictum' },
+    { cn: '落叶松', en: 'Larch',           la: 'Larix gmelinii' },
+    { cn: '油松',   en: 'Chinese Pine',    la: 'Pinus tabuliformis' },
+    { cn: '胡桃楸', en: 'Manchurian Walnut', la: 'Juglans mandshurica' },
+    { cn: '黄檗',   en: 'Amur Corktree',   la: 'Phellodendron amurense' }
   ];
 
   /* 后景树（画在 #backCanvas，在中远景仪器之后） */
@@ -1069,6 +1070,7 @@
 
       var el = document.createElement('div');
       el.className = 'species';
+      el.dataset.spIdx = p.key;
       el.style.left = (lx / W * 100).toFixed(3) + '%';
       el.style.top = (ly / H * 100).toFixed(3) + '%';
       el.style.borderLeftColor = tint;
@@ -1793,11 +1795,36 @@
     liveChartTicks: 0
   };
 
-  var userPaused = false, hostVisible = true, needsDraw = true;
+  var userPaused = false, hostVisible = true, needsDraw = true, currentLang = 'zh';
   var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   var elapsed = 0, previousFrame = 0, lastDraw = 0;
+  function applyLang(lang) {
+    currentLang = (lang === 'en') ? 'en' : 'zh';
+    var en = currentLang === 'en';
+    document.documentElement.lang = en ? 'en' : 'zh-CN';
+    var gt = document.getElementById('gt200PlateName');
+    if (gt) { gt.textContent = en ? 'GT200 Gateway' : 'GT200 网关主站'; }
+    var lap = document.getElementById('lapCaptionName');
+    if (lap) { lap.textContent = en ? 'Remote Live Data' : '异地实时数据接收'; }
+    ITEMS.forEach(function (d) {
+      var pl = labelLayer.querySelector('.plate[data-item-id="' + d.id + '"] .nm');
+      if (pl) { pl.textContent = en ? (d.nameEn || d.name) : d.name; }
+    });
+    labelLayer.querySelectorAll('.species').forEach(function (el) {
+      var sp = SPECIES[parseInt(el.dataset.spIdx, 10)];
+      var b = el.querySelector('b');
+      if (sp && b) { b.textContent = en ? (sp.en || sp.cn) : sp.cn; }
+    });
+  }
   function updatePausedClass() { document.documentElement.classList.toggle('overview-paused', userPaused || !hostVisible || document.hidden || reduceMotion.matches); }
-  window.OverviewControl = { setState: function (state) { userPaused = !!state.paused; hostVisible = !!state.visible; updatePausedClass(); } };
+  window.OverviewControl = {
+    setState: function (state) {
+      userPaused = !!state.paused;
+      hostVisible = !!state.visible;
+      if (state.lang && state.lang !== currentLang) { applyLang(state.lang); }
+      updatePausedClass();
+    }
+  };
   TREE_IMGS.forEach(function (im) { im.addEventListener('load', function () { needsDraw = true; }); });
   reduceMotion.addEventListener('change', function () { needsDraw = true; updatePausedClass(); });
   document.addEventListener('visibilitychange', updatePausedClass);
@@ -1819,6 +1846,8 @@
   }
 
   addSpeciesLabels();
+  var initLang = /[?&]lang=(zh|en)/.exec(location.search);
+  applyLang(initLang ? initLang[1] : 'zh');
   resize();
   window.addEventListener('resize', resize);
   requestAnimationFrame(tick);

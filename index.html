@@ -14,8 +14,9 @@
 	     详见 css/fonts.css 顶部说明。 -->
 	<link rel="stylesheet" href="css/fonts.css" />
 	<link rel="stylesheet" href="css/leaflet.css" />
-	<link rel="stylesheet" href="css/style.css?v=20261028-wrap117" />
+	<link rel="stylesheet" href="css/style.css?v=20261209-polish" />
 	<link rel="stylesheet" href="css/equipment-inventory.css?v=20261129-assets" />
+	<link rel="stylesheet" href="css/station-digital.css?v=20261209-digital" />
 
 	<!-- 主题必须在首屏绘制**之前**定下来。
 	     放到 js/theme.js 里就晚了 —— 那时页面已经按默认的深色画了一帧，
@@ -127,6 +128,7 @@ if (/[?&]embed=1/.test(location.search)) { document.documentElement.classList.ad
 				<div><dt data-i18n="about.f.networks"></dt><dd data-i18n="about.v.networks"></dd></div>
 			</dl>
 			<p class="footnote" data-i18n="about.footnote"></p>
+			<div id="sdOverviewMount"></div>
 		</section>
 
 		<!-- ---------------------- 监测树木 ---------------------- -->
@@ -216,10 +218,10 @@ if (/[?&]embed=1/.test(location.search)) { document.documentElement.classList.ad
 					<span class="device-overview-kicker" data-i18n="overview.title">森林观测设备总览</span>
 					<div class="device-overview-actions">
 						<button type="button" id="deviceOverviewToggle" aria-pressed="false" data-i18n="overview.pause">暂停动画</button>
-						<a href="设备示意/overview.html" target="_blank" rel="noopener" data-i18n="overview.open">打开大图 ↗</a>
+						<a href="设备示意/overview-v2.html" target="_blank" rel="noopener" data-i18n="overview.open">打开大图 ↗</a>
 					</div>
 				</div>
-				<iframe id="deviceOverviewFrame" data-src="设备示意/overview.html?embed=1" title="森林观测设备与数据传输示意图" loading="lazy"></iframe>
+				<iframe id="deviceOverviewFrame" data-src="设备示意/overview-v2.html?embed=1" title="森林观测设备与数据传输示意图" loading="lazy"></iframe>
 				<figcaption data-i18n="overview.caption">示意动画：数据流与屏幕曲线用于说明观测流程，并非实时监测值。手机可左右滑动查看全图。</figcaption>
 			</figure>
 			<div id="equipmentInventory" class="equipment-inventory" role="region" aria-label="监测设备台账">
@@ -420,6 +422,7 @@ if (/[?&]embed=1/.test(location.search)) { document.documentElement.classList.ad
 				<div id="netDetail" class="net-detail" role="status"></div>
 			</div>
 			</details>
+			<div id="sdNetworkMount"></div>
 		</section>
 
 		<!-- ---------------------- 树木位置 ---------------------- -->
@@ -525,6 +528,7 @@ if (/[?&]embed=1/.test(location.search)) { document.documentElement.classList.ad
 				<p class="env-intro" data-i18n-html="env.p"></p>
 				<p class="footnote" data-i18n-html="env.note"></p>
 			</div>
+			<div id="sdProductsMount"></div>
 		</section>
 
 		<!-- ---------------------- 联系我们 ---------------------- -->
@@ -544,6 +548,7 @@ if (/[?&]embed=1/.test(location.search)) { document.documentElement.classList.ad
 					<figcaption><span data-i18n="contact.qr"></span><br /><strong>北京森林站</strong></figcaption>
 				</figure>
 			</div>
+			<div id="sdTeamMount"></div>
 
 			<!-- 站点版本。改版本号只改 i18n 里的 site.version 一处，中英共用同一个数字。
 			     数据更新日期由 js/data-source.js 从 OBS_META 自动填，不用手写。 -->
@@ -625,17 +630,18 @@ if (/[?&]embed=1/.test(location.search)) { document.documentElement.classList.ad
 <script src="js/data-source.js"></script>
 <script src="js/footer-composition.js"></script>
 <script src="js/changelog.js?v=20261028-wrap117"></script>
-<script src="js/nav.js"></script>
+<script src="js/nav.js?v=20261209-polish"></script>
 <script src="js/tree-jump.js"></script>	<!-- 三维页点液流点跳过来看该树数据 -->
 
 <!-- 悬浮视频按钮：一进页面就要能看见/能拖动，不像地图图表那样按需加载 -->
 <script src="js/video-widget.js"></script>
-<script src="js/device-overview.js?v=20261028-device114"></script>
+<script src="js/device-overview.js?v=20261211-wildlife18"></script>
 <script src="js/equipment-inventory-data.js?v=20261129-assets"></script>
 <script src="js/equipment-inventory.js?v=20261129-assets"></script>
+<script src="js/station-digital.js?v=20261209-digital"></script>
 
 <!-- 放最后：它要等上面这些就位后，再按滚动位置去取地图与图表 -->
-<script src="js/lazy-load.js?v=20261113-password118"></script>
+<script src="js/lazy-load.js?v=20261209-polish2"></script>
 
 </body>
 </html>

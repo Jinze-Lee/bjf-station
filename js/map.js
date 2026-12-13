@@ -575,6 +575,7 @@
             });
             if (pts.length) { map.fitBounds(L.latLngBounds(pts), { padding: [60, 60], maxZoom: 17 }); }
         }
+        var stationBtns = [];
         if (typeof STATIONS !== 'undefined') {
             var sc = L.control({ position: 'topleft' });
             sc.onAdd = function () {
@@ -582,6 +583,7 @@
                 function btn(label, key, on) {
                     var b = L.DomUtil.create('button', 'st-btn' + (on ? ' on' : ''), div);
                     b.type = 'button'; b.textContent = label;
+                    stationBtns.push({ el: b, key: key });
                     L.DomEvent.on(b, 'click', function (e) {
                         L.DomEvent.stop(e);
                         Array.prototype.forEach.call(div.querySelectorAll('.st-btn'), function (x) { x.classList.remove('on'); });
@@ -628,7 +630,7 @@
             var facColor = { '土壤温室气体分析仪': '#00e000', '土壤呼吸监测系统': '#bed2ff' };
             FACILITIES.points.forEach(function (q) {
                 var m2 = L.marker(place(q.lat, q.lon), { icon: facIcon(facColor[q.name] || '#fff') });
-                m2.bindTooltip(q.name, { direction: 'top', offset: [0, -10] });
+                m2.bindTooltip((window.Lang && Lang.current === 'zh') ? q.name : (q.nameEn || q.name), { direction: 'top', offset: [0, -10] });
                 m2.addTo(facLayer);
                 facShapes.push({ g: q, m: m2 });
             });
@@ -814,7 +816,7 @@
             pCtl = L.control({ position: 'bottomleft' });
             pCtl.onAdd = function () {
                 var div = L.DomUtil.create('div', 'p-legend');
-                var html = '<label><input type="checkbox" id="pChk"> ' + esc(t('map.pLayer')) + '</label>' +
+                var html = '<label><input type="checkbox" id="pChk"> <span class="p-label">' + esc(t('map.pLayer')) + '</span></label>' +
                            '<div class="p-sel" style="display:none">' +
                            '<select id="pSel"></select><div class="p-range"></div>' +
                            '<div class="p-bar"></div></div>';
@@ -999,6 +1001,14 @@
             Lang.onChange(function () {
                 buildLayerControl();
                 rebuildNameLabels();
+                stationBtns.forEach(function (item) {
+                    item.el.textContent = item.key ? stationName(STATIONS[item.key]) : t('map.stationDl');
+                });
+                var pLabel = document.querySelector('.p-legend .p-label');
+                if (pLabel) { pLabel.textContent = t('map.pLayer'); }
+                facShapes.forEach(function (o) {
+                    o.m.setTooltipContent((window.Lang && Lang.current === 'zh') ? o.g.name : (o.g.nameEn || o.g.name));
+                });
                 siteShapes.forEach(function (o) {
                     o.m.setPopupContent('<b>' + esc(siteName(o.g)) + '</b>' +
                         (o.g.alt != null ? '<br>' + o.g.alt + ' m' : ''));

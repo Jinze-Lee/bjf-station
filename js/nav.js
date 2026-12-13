@@ -23,7 +23,7 @@
         /* 窄屏：点父项展开子菜单，而不是直接跳走 */
         nav.querySelectorAll('.has-children > a').forEach(function (a) {
             a.addEventListener('click', function (e) {
-                if (window.matchMedia('(max-width: 899px)')   /* 必须与 style.css 的汉堡断点一致 */.matches) {
+                if (window.matchMedia('(max-width: 1023px)')   /* 必须与 style.css 的汉堡断点一致 */.matches) {
                     e.preventDefault();
                     a.parentNode.classList.toggle('is-open');
                 }

@@ -27,22 +27,34 @@
         var btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'tree-dd-btn';
+        btn.setAttribute('aria-haspopup', 'listbox');
+        btn.setAttribute('aria-expanded', 'false');
         var list = document.createElement('div');
         list.className = 'tree-dd-list';
+        list.setAttribute('role', 'listbox');
         wrap.appendChild(btn);
         wrap.appendChild(list);
         sel.parentNode.insertBefore(wrap, sel);
         sel.style.display = 'none';
 
+        function setOpen(open) {
+            list.classList.toggle('open', open);
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+
         function paintBtn() {
             var o = sel.options[sel.selectedIndex];
             btn.textContent = o ? o.textContent : '';
             btn.title = o ? o.textContent : '';
+            if (list.classList.contains('open')) { renderList(); }
         }
 
         function addItem(o) {
             var it = document.createElement('div');
             it.className = 'tree-dd-item' + (o.selected ? ' on' : '');
+            it.setAttribute('role', 'option');
+            it.setAttribute('aria-selected', o.selected ? 'true' : 'false');
+            it.tabIndex = -1;
             var sp = splitLatin((o.textContent || '').trim());
             it.appendChild(document.createTextNode(sp[0]));
             if (sp[1]) {
@@ -54,7 +66,8 @@
                 sel.value = o.value;
                 sel.dispatchEvent(new Event('change', { bubbles: true }));
                 paintBtn();
-                list.classList.remove('open');
+                setOpen(false);
+                btn.focus();
             });
             list.appendChild(it);
         }
@@ -77,16 +90,52 @@
         btn.addEventListener('click', function (e) {
             e.stopPropagation();
             if (list.classList.contains('open')) {
-                list.classList.remove('open');
+                setOpen(false);
             } else {
                 renderList();
-                list.classList.add('open');
+                setOpen(true);
+            }
+        });
+        wrap.addEventListener('keydown', function (e) {
+            var items = Array.prototype.slice.call(list.querySelectorAll('.tree-dd-item'));
+            if (e.key === 'Escape') {
+                if (list.classList.contains('open')) {
+                    e.preventDefault();
+                    setOpen(false);
+                    btn.focus();
+                }
+                return;
+            }
+            if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                if (!list.classList.contains('open')) {
+                    renderList();
+                    setOpen(true);
+                    items = Array.prototype.slice.call(list.querySelectorAll('.tree-dd-item'));
+                }
+                if (!items.length) { return; }
+                var idx = items.indexOf(document.activeElement);
+                if (idx < 0) {
+                    idx = items.findIndex(function (el) { return el.classList.contains('on'); });
+                    if (idx < 0) { idx = 0; }
+                } else {
+                    idx = (idx + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+                }
+                items[idx].focus();
+            } else if ((e.key === 'Enter' || e.key === ' ') && document.activeElement && document.activeElement.classList.contains('tree-dd-item')) {
+                e.preventDefault();
+                document.activeElement.click();
             }
         });
         document.addEventListener('click', function (e) {
-            if (!wrap.contains(e.target)) { list.classList.remove('open'); }
+            if (!wrap.contains(e.target)) { setOpen(false); }
         });
         sel.addEventListener('change', paintBtn);
+        if (window.Lang) {
+            Lang.onChange(function () {
+                setTimeout(paintBtn, 0);
+            });
+        }
 
         renderList();
         paintBtn();

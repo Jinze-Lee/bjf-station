@@ -152,12 +152,12 @@
         /* 刻度/轴标题一直显示 —— 原来"超过 2 个变量就全关掉"，选 3 个以上就成了三无图。
          * 现在多变量左右交替分布（见下面 left/stack），同侧多根轴用 offset 叠开。 */
         var showAxes = keys.length > 0;
-        var AX_STEP = 40;                       /* 同侧相邻两根轴的水平间距（px） */
         /* 窄屏收掉竖排轴标题（"Light (klux)" 这种），它在手机上要吃掉
          * 几十像素宽度，而变量名已经写在下方的彩色标签上了。
          * 刻度数字保留 —— 没有数字的曲线读不出量级。 */
         var showTitles = showAxes &&
                          (window.ChartMetrics ? ChartMetrics.showAxisTitles() : true);
+        var AX_STEP = showTitles ? 56 : 40;     /* 同侧相邻两根轴的水平间距（px） */
 
         var yAxes = [], series = [], leftN = 0, rightN = 0;
         keys.forEach(function (key, i) {
@@ -179,7 +179,7 @@
                 title: {
                     text: (showTitles && !isArrow) ? label(key) + ' (' + unitOf(key) + ')' : null,
                     style: { color: col, fontSize: '12px' },
-                    offset: 0
+                    offset: 34
                 },
                 opposite: !left,
                 offset: stack * AX_STEP,        /* 同侧第几根 → 往外推多少像素 */
@@ -679,11 +679,16 @@
          * 金总要求：标签在最下面、导航条再在它下面。Highcharts 的 navigator
          * 只能挂在某张图里，所以单独建一张"只有导航条"的迷你图来承载。 */
         var navChart = null;
+        var navSyncTimer = null;
         function buildNavStrip(force) {
             var host = document.getElementById('navStrip');
             var CP = palette();
             if (!host || !window.Highcharts) { return; }
             if (navChart && !force) { return; }
+            if (navSyncTimer) {
+                clearInterval(navSyncTimer);
+                navSyncTimer = null;
+            }
             /* 强制重建：解锁完整数据后跨度变了，旧导航条手里是 7 天数据，窗口对不上会失灵 */
             if (navChart) {
                 try { navChart.destroy(); } catch (e) {}
@@ -715,8 +720,8 @@
                             if (syncing) { return; }
                             syncing = true;
                             try {
-                                if (main) { main.xAxis[0].setExtremes(e.min, e.max, true, false); }
-                                if (chart) { chart.xAxis[0].setExtremes(e.min, e.max, true, false); }
+                                if (main && main.xAxis && main.xAxis[0]) { main.xAxis[0].setExtremes(e.min, e.max, true, false); }
+                                if (chart && chart.xAxis && chart.xAxis[0]) { chart.xAxis[0].setExtremes(e.min, e.max, true, false); }
                             } finally { syncing = false; }
                         }
                     }
@@ -727,7 +732,7 @@
 
             /* 反向联动：在上方两张图里缩放/拖动时，把最下面这条导航条的窗口也同步过去。
                用轮询实现（Highcharts 没有"外部 chart 变了"的事件），300ms 一次、开销可忽略。 */
-            setInterval(function () {
+            navSyncTimer = setInterval(function () {
                 if (!navChart || !main || !main.xAxis || !main.xAxis[0]) { return; }
                 var a = main.xAxis[0].getExtremes(), b = navChart.xAxis[0].getExtremes();
                 if (a.min == null || b.min == null) { return; }
