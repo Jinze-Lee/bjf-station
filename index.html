@@ -451,10 +451,10 @@ if (/[?&]embed=1/.test(location.search)) { document.documentElement.classList.ad
 					<p data-i18n="canopy.hint"></p>
 					<button type="button" id="canopyLoad" class="canopy-btn" data-i18n="canopy.load"></button>
 				</div>
-				<iframe id="canopyFrame" data-src="3d/index.html?embed=1" title="3D canopy" allowfullscreen></iframe>
+				<iframe id="canopyFrame" data-src="3d/index.html?embed=1&amp;layers=20261228-ph1" title="3D canopy" allowfullscreen></iframe>
 			</div>
 			<p class="canopy-open">
-				<a href="3d/index.html?v=20261113-password118" target="_blank" rel="noopener" data-i18n="canopy.open"></a>
+				<a href="3d/index.html?v=20261228-ph1" target="_blank" rel="noopener" data-i18n="canopy.open"></a>
 				<button type="button" id="canopyFull" class="canopy-linkbtn" data-i18n="canopy.fullscreen"></button>
 			</p>
 			</div>
@@ -597,7 +597,7 @@ if (/[?&]embed=1/.test(location.search)) { document.documentElement.classList.ad
      ========================================================================= -->
 
 <!-- i18n 必须最先：其余模块初始化时要读当前语言 -->
-<script src="js/i18n.js?v=20261213-v25"></script>
+<script src="js/i18n.js?v=20261228-ph1"></script>
 
 <!-- theme 要在 chart.js / map.js 之前：它们初始化时会调 Theme.onChange 注册重绘回调。
      注意首屏主题不是这里定的，是 <head> 里那段内联脚本 —— 见该文件顶部说明。 -->

@@ -734,6 +734,7 @@
 			renderLegend();
 			if (window.DeviceAlarms) { DeviceAlarms.refreshLanguage(); }
 			if (window.AlarmVisuals) { AlarmVisuals.refreshLanguage(); }
+			if (window.LeafPH) LeafPH.translate();
 		}
 		function renderLegend() {
 			var s = (LANG === 'zh');
@@ -1107,7 +1108,7 @@
 				}
 				var lcol = '#d3a970';                      /* 该点的标签底色 */
 				if (p.kind === 'main') {
-					if (!MAIN_ON) { continue; }                 /* 「实测主树」开关 */
+					if (!MAIN_ON || (window.LeafPH && LeafPH.shown(p.name))) { continue; }                 /* 「实测主树」开关 */
 					/* 实测主树（VIT…/T…）：和其他点同一套样式 —— 圆形 + 深描边 + 小柱子 */
 					lcol = '#8fb4d6';
 					LATE.push({ x: sx, y: sy, shape: 'circle', col: '#2ecc71', size: 9 });
@@ -1589,12 +1590,14 @@
 			for (var i = 0; i < DOTSCREEN.length; i++) {
 				var s = DOTSCREEN[i];
 				var dd = (s.x - ev.clientX) * (s.x - ev.clientX) + (s.y - ev.clientY) * (s.y - ev.clientY);
-				if (dd < bd) { bd = dd; best = s; }
+				if ((s.kind === 'leaf-ph' && dd <= 81) || dd < bd) { bd = dd; best = s; }
 			}
 			if (best) {
 				tip = tip || document.getElementById('tip');
 				canvasEl2.style.cursor = (best.tree || best.kind === 'det') ? 'pointer' : '';
-				if (best.kind === 'det') {
+				if (best.kind === 'leaf-ph') {
+					canvasEl2.style.cursor = 'pointer'; tip.textContent = best.name + ' · ' + best.label + (LANG === 'zh' ? '  |  叶片 pH 采样树' : '  |  Leaf pH sample');
+				} else if (best.kind === 'det') {
 					tip.innerHTML = '<b>' + ((SPECIES[best.sp] && SPECIES[best.sp].zh) || '') + '</b><br>' +
 						(LANG === 'zh' ? '单木识别' : 'Detected tree') +
 						'<br><span style="opacity:.8">' + (LANG === 'zh' ? '点击查看该树种' : 'Click to see this species') + '</span>';
@@ -1883,8 +1886,9 @@
 			for (var i = 0; i < DOTSCREEN.length; i++) {
 				var s = DOTSCREEN[i];
 				var dd = (s.x - ev.clientX) * (s.x - ev.clientX) + (s.y - ev.clientY) * (s.y - ev.clientY);
-				if (dd < bd) { bd = dd; best = s; }
+				if ((s.kind === 'leaf-ph' && dd <= 81) || dd < bd) { bd = dd; best = s; }
 			}
+			if (window.LeafPH && LeafPH.selectPoint(best)) { hideTreeCard(); return; }
 			if (window.DeviceAlarms && DeviceAlarms.handleDeviceClick(best)) { return; }
 			if (best && best.kind === 'det') { showTreeCard(best.sp, ev, best); return; }
 			hideTreeCard();
@@ -2005,6 +2009,7 @@
 				MAINT = (data.maintrees || []).filter(function (m) { return m.E != null && m.N != null; })
 					.map(function (m) { return { name: m.name, E: m.E, N: m.N }; });
 				addTrees();
+				if (window.LeafPH) LeafPH.bind(data.maintrees || []);
 				/* 20 棵监测树的树号 —— 液流点名字若与它相同，点击就能跳到主页看该树曲线 */
 				(data.trees || []).forEach(function (t) { if (t.id) TREE_IDS[t.id] = 1; });
 				/* RTK 实测主树/样方内树的散点已按金总要求全部移除 */
@@ -2549,6 +2554,7 @@
 		/* 切台站：只显示选中那块的局部地形，并把镜头飞过去；key 为空 = 回本站 */
 		function flyStation(key) {
 			STA_ACTIVE = key || null;
+			if (window.LeafPH) LeafPH.station();
 			Object.keys(STA_GROUND).forEach(function (k) {
 				if (STA_GROUND[k].mesh) { STA_GROUND[k].mesh.visible = (k === STA_ACTIVE); }
 			});
@@ -3260,6 +3266,7 @@
 			flyStep(now);
 			recStep(now);
 			ensureGround(); project(); drawDots(); ensureSiteZ(); ensureMicroZ(); ensureFacZ(); drawBounds(); drawCells();
+			if (window.LeafPH) LeafPH.paint();
 			if (window.DeviceAlarms) { DeviceAlarms.update(now); }
 			if (window.AlarmVisuals) { AlarmVisuals.update(now); }
 			requestAnimationFrame(loop);
@@ -3315,6 +3322,7 @@
 </style>
 <script src="./alarms.js?v=20261028-wrap117"></script>
 <script src="./alarms-hud.js?v=20261021-alarm112"></script>
+<script src="./leaf-ph.js?v=20261228-ph1"></script>
 	</template>
 	<script>CanopyAccess.mountScene();</script>
 </body>
