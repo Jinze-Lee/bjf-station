@@ -154,7 +154,8 @@ def load_full():
     if n_trees != m.get("trees"):
         raise ValueError("树木数对不上：解析出 %d，OBS_META 说 %s"
                          % (n_trees, m.get("trees")))
-    check_parsed("液流", full["fd"], meta_span=m.get("span"))
+    check_parsed("液流及测径", {**{"fd/"+k:v for k,v in full["fd"].items()},
+                                 **{"rad/"+k:v for k,v in full["rad"].items()}}, meta_span=m.get("span"))
     check_parsed("环境", full["env"], meta_span=full["envMeta"].get("span"))
     if len(full["envVars"]) != len(full["env"]):
         raise ValueError("环境变量数对不上：ENV_VARS %d 个，ENV_DATA %d 条"
@@ -255,7 +256,9 @@ def write_public(full, days, pub_since):
         encoding="utf-8")
 
     env_meta = dict(full["envMeta"])
-    env_meta["span"] = [pub_since, span_all[1]]
+    times = [t for pts in env.values() for t, _ in pts]
+    env_meta["span"] = [min(times), max(times)] if times else []
+    env_meta["points"] = len(times)
     (JS / "environment.js").write_text(
         banner + "\n"
         + "var ENV_META = %s;\n\n" % json.dumps(env_meta, ensure_ascii=False, indent=2)

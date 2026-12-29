@@ -61,8 +61,15 @@
 
     var chart = null;
     var current = null;
-    var FAULT_TREE = 'DT3-LYS1-1150';
-    var FAULT_START = Date.UTC(2026, 8, 14, 8, 0);
+    function radialFlag(id) {
+        return (window.OBS_META && OBS_META.radialFaults || []).find(function (f) {
+            return f.treeId === id;
+        });
+    }
+    function inferredWrap(id) {
+        var flag = radialFlag(id);
+        return flag && flag.displayCorrection;
+    }
 
     function t(k) { return window.Lang ? Lang.t(k) : k; }
 
@@ -114,17 +121,42 @@
     }
 
     function radialOptions(id, color) {
-        return id === FAULT_TREE ? {
-            name: t('chart.radFault'), zoneAxis: 'x', dataGrouping: {enabled: false},
-            zones: [{value: FAULT_START}, {color: '#e36c5b', dashStyle: 'ShortDash'}]
+        return radialFlag(id) ? {
+            name: t(inferredWrap(id) ? 'chart.radFault' : 'chart.rad'), zoneAxis: 'x', dataGrouping: {enabled: false},
+            zones: [{value: radialFlag(id).since}, {color: '#e36c5b', dashStyle: 'ShortDash'}]
         } : {name: t('chart.rad'), zoneAxis: 'x', zones: [], color: color, dataGrouping: {enabled: true}};
     }
 
     function showRadialQuality(id) {
         var notice = document.getElementById('radialQualityNotice');
         if (!notice) { return; }
-        notice.hidden = id !== FAULT_TREE;
-        notice.textContent = notice.hidden ? '' : t('chart.radFaultNotice');
+        var flag = radialFlag(id);
+        var zh = window.Lang && Lang.current === 'zh';
+        var info = [];
+        var rows = (window.OBS_RAD && OBS_RAD[id]) || [];
+        var shortId = id.split('-').pop();
+        var latest = rows.length && rows[rows.length - 1][0];
+        if (!latest) {
+            info.push(zh ? '此树在当前时段没有测径记录，仅显示液流。' : 'No dendrometer readings in this window. Only sap flux is shown.');
+        } else {
+            if (flag && latest >= flag.since) {
+                if (flag.displayCorrection) {
+                    info.push(zh ? '径向红色虚线段按 175.926 mm 周期暂作回绕订正，仍待现场核实。' : 'Red dashes mark provisional radial displacement after an inferred 175.926 mm wrap. Sensor checks are pending.');
+                } else {
+                    info.push(zh ? '红色虚线为待核实的测径记录。' : 'Red dashes mark dendrometer data pending verification.');
+                }
+            }
+            if (window.OBS_META && OBS_META.span[1] - latest > 86400000) {
+                var until = new Date(latest + 28800000).toISOString().slice(0,16).replace('T',' ');
+                info.push(zh ? '该树测径记录截至 ' + until + '。' : 'Last radial reading: ' + until + ' (UTC+8).');
+            }
+        }
+        if (!OBS_META.public && (shortId === '1141' || shortId === '1248')) {
+            info.push(zh ? '11 月温差基线有突变，液流峰值待核。' : 'The November temperature baseline shifted. Sap flux peaks need review.');
+        }
+        info.push(zh ? '低温期液流为热耗散换算值。树干径向变化包含可逆胀缩。空档未插补。' : 'Cold-season flux is a thermal estimate. Radial change includes reversible swelling and shrinkage. Gaps are not filled.');
+        notice.hidden = false;
+        notice.textContent = info.join(' ');
     }
 
     function treeById(id) {
@@ -142,7 +174,7 @@
         chart.series[0].setData(seriesOf(OBS_FD, id), false);
         chart.series[1].update(radialOptions(id, palette().rad), false);
         chart.series[1].setData(radialData(id), false);
-        chart.yAxis[0].setTitle({text: window.ChartMetrics && !ChartMetrics.showAxisTitles() ? null : t(id === FAULT_TREE ? 'chart.radFault' : 'chart.rad')}, false);
+        chart.yAxis[0].setTitle({text: window.ChartMetrics && !ChartMetrics.showAxisTitles() ? null : t(inferredWrap(id) ? 'chart.radFault' : 'chart.rad')}, false);
         showRadialQuality(id);
         chart.redraw();
 
@@ -307,14 +339,14 @@
                 data: seriesOf(OBS_FD, first),
                 tooltip: { valueDecimals: 1, valueSuffix: t('chart.fdUnit') }
             }, {
-                name: t(first === FAULT_TREE ? 'chart.radFault' : 'chart.rad'),
+                name: t(inferredWrap(first) ? 'chart.radFault' : 'chart.rad'),
                 yAxis: 0,
                 color: C.rad,
                 marker: { enabled: false, radius: 3 },
                 data: radialData(first),
-                dataGrouping: {enabled: first !== FAULT_TREE},
+                dataGrouping: {enabled: !radialFlag(first)},
                 zoneAxis: 'x',
-                zones: first === FAULT_TREE ? radialOptions(first, C.rad).zones : [],
+                zones: radialFlag(first) ? radialOptions(first, C.rad).zones : [],
                 tooltip: { valueDecimals: 1, valueSuffix: t('chart.radUnit') }
             }],
 
@@ -344,7 +376,7 @@
                 title: {
                     /* 窄屏收掉：22px 的竖排长文本在手机上要吃掉几十像素宽度，
                      * 而图例已经写明了哪条线是什么。见 js/chart-metrics.js */
-                    text: AXIS_TITLES ? t(first === FAULT_TREE ? 'chart.radFault' : 'chart.rad') : null,
+                    text: AXIS_TITLES ? t(inferredWrap(first) ? 'chart.radFault' : 'chart.rad') : null,
                     style: { color: C.rad, fontSize: '22px' }
                 },
                 labels: {
@@ -460,6 +492,7 @@
             if (chart) { chart.destroy(); chart = null; }
             DEFAULT_TREE = keep || DEFAULT_TREE;
             render();
+            window.SiteChart.reload = rebuild;
             bindSelect();
         }
 

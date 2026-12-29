@@ -32,7 +32,7 @@
 (function () {
     'use strict';
 
-    var ENC_URL = 'data/full.enc?v=20261113-password118';
+    var ENC_URL = 'data/full.enc?v=dls-cbb00faa69a0-b';
     var MAGIC = 'BFERSENC';
 
     /* 口令**不做任何持久化**。

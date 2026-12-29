@@ -7,18 +7,18 @@
 
 var OBS_META = {
   "source": "measured",
-  "generatedAt": "2026-10-28T13:21:09+08:00",
+  "generatedAt": "2026-12-29T15:01:03+08:00",
   "timezoneOffsetMin": 480,
   "units": {
     "sap_flux_density": "g m-2 s-1",
     "stem_radius": "um"
   },
   "span": [
-    1792510200000,
-    1793115000000
+    1797921000000,
+    1798525800000
   ],
   "trees": 20,
-  "points": 13128,
+  "points": 10329,
   "radialFaults": [
     {
       "treeId": "DT3-LYS1-1150",
@@ -30,11 +30,39 @@ var OBS_META = {
         "periodUm": 175926.0,
         "since": 1789372800000
       }
+    },
+    {
+      "treeId": "DT1-LDL1-1155",
+      "since": 1790784000000,
+      "quality": "suspect",
+      "description": "疑似回绕，按 175.926 mm 周期暂估，待核实",
+      "displayCorrection": {
+        "type": "inferredWrap",
+        "periodUm": 175926.0,
+        "since": 1790784000000
+      }
+    },
+    {
+      "treeId": "DT2-HTQ2-1157",
+      "since": 1792492200000,
+      "quality": "suspect",
+      "description": "通道状态待核"
+    },
+    {
+      "treeId": "DT2-MD2-1249",
+      "since": 1794151800000,
+      "quality": "suspect",
+      "description": "疑似回绕，按 175.926 mm 周期暂估，待核实",
+      "displayCorrection": {
+        "type": "inferredWrap",
+        "periodUm": 175926.0,
+        "since": 1794151800000
+      }
     }
   ],
   "public": {
     "days": 7,
-    "since": 1792510200000,
-    "points": 13128
+    "since": 1797921000000,
+    "points": 10329
   }
 };
