@@ -7,7 +7,7 @@
 
 var OBS_META = {
   "source": "measured",
-  "generatedAt": "2026-12-29T15:01:03+08:00",
+  "generatedAt": "2026-12-29T15:14:45+08:00",
   "timezoneOffsetMin": 480,
   "units": {
     "sap_flux_density": "g m-2 s-1",
@@ -18,7 +18,7 @@ var OBS_META = {
     1798525800000
   ],
   "trees": 20,
-  "points": 10329,
+  "points": 11187,
   "radialFaults": [
     {
       "treeId": "DT3-LYS1-1150",
@@ -63,6 +63,6 @@ var OBS_META = {
   "public": {
     "days": 7,
     "since": 1797921000000,
-    "points": 10329
+    "points": 11187
   }
 };
